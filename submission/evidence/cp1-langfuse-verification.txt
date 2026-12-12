@@ -1,0 +1,48 @@
+Verified from Langfuse API at 2026-12-12T18:15:13.042781+00:00
+CP1 CLI exit code: 0; model: gemini-3.1-flash-lite (GEMINI_MODEL override for this run).
+Initial attempt: default model returned 503; ADK encountered missing opentelemetry.util.genai.
+Installed opentelemetry-util-genai==1.3b0 in local .venv; pip check passed.
+
+Example 1: trace_id=e8c260e03b8f4c4876946131e518f9fb
+  CHAIN invocation [hello_app] id=cf62af2094dab642 parent=-
+  AGENT agent_run [hello_agent] id=90b1cad9f1c1e2da parent=cf62af2094dab642
+  GENERATION call_llm id=616736a99e3302c8 parent=90b1cad9f1c1e2da
+    tokens: {'input': 38, 'output': 10, 'total': 48}
+  TOOL say_hello id=000740c899b20581 parent=90b1cad9f1c1e2da
+  GENERATION call_llm id=f9a346e6da416706 parent=90b1cad9f1c1e2da
+    tokens: {'input': 65, 'output': 9, 'total': 74}
+
+Example 2: trace_id=c1f08b1435239fda6dd21b687d36bdc2
+  CHAIN invocation [hello_app] id=7077c39d112172de parent=-
+  AGENT agent_run [hello_agent] id=05aa32a15dcd039d parent=7077c39d112172de
+  GENERATION call_llm id=d7e8eecd09a79211 parent=05aa32a15dcd039d
+    tokens: {'input': 38, 'output': 10, 'total': 48}
+  TOOL say_hello id=c3f5400db214247f parent=05aa32a15dcd039d
+  GENERATION call_llm id=f239d62053760452 parent=05aa32a15dcd039d
+    tokens: {'input': 65, 'output': 9, 'total': 74}
+  trace_name: hello-agent-request
+  tags: ['google-adk', 'cookbook']
+  metadata: example=named-trace
+
+Example 3: trace_id=e62f075c2534bf6d6ccf3ce3a6587e63
+  CHAIN invoke_workflow research_pipeline id=981711c609089907 parent=efed6dd58ff43633
+  CHAIN invocation [hello_app] id=efed6dd58ff43633 parent=-
+  AGENT agent_run [researcher] id=24c7a27733412aaf parent=981711c609089907
+  GENERATION call_llm id=b6f44bbc692620d7 parent=24c7a27733412aaf
+    tokens: {'input': 20, 'output': 57, 'total': 77}
+  AGENT agent_run [writer] id=c6d624cf533a3005 parent=981711c609089907
+  GENERATION call_llm id=d12326e9c1fad58c parent=c6d624cf533a3005
+    tokens: {'input': 123, 'output': 36, 'total': 159}
+  trace_name: research-pipeline
+  tags: ['google-adk', 'multi-agent']
+
+Example 4: trace_id=90b92c1a7885dacab74b693228d0783f
+  SPAN adk-request id=69dccefa750a886c parent=acb784307ee8aca9
+  CHAIN invocation [hello_app] id=70dfcf17173868df parent=69dccefa750a886c
+  AGENT agent_run [hello_agent] id=e888373cf8373b61 parent=70dfcf17173868df
+  GENERATION call_llm id=4a0da47554a986da parent=e888373cf8373b61
+    tokens: {'input': 38, 'output': 10, 'total': 48}
+  TOOL say_hello id=f1017a7cb38be463 parent=e888373cf8373b61
+  GENERATION call_llm id=8a9e8574e1978aa5 parent=e888373cf8373b61
+    tokens: {'input': 65, 'output': 9, 'total': 74}
+  score: user-feedback=1 (NUMERIC), comment: The answer was helpful.
