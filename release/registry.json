@@ -1,0 +1,65 @@
+{
+  "name": "logix-ops-triage",
+  "versions": [
+    {
+      "version": 1,
+      "digest": "sha256:417e8368e80dc27a",
+      "bundle_path": "release/bundles/v1.yaml",
+      "model": "logix-mini",
+      "commit_message": "v1 baseline production",
+      "created_at": "2026-12-12T16:46:21+00:00",
+      "langfuse_version": null
+    },
+    {
+      "version": 2,
+      "digest": "sha256:066531d357b65d97",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "v2: bổ sung định nghĩa mức ưu tiên P1/P2/P3, điều kiện escalate và ví dụ JSON mẫu",
+      "created_at": "2026-12-12T16:47:55+00:00",
+      "langfuse_version": null
+    },
+    {
+      "version": 3,
+      "digest": "sha256:6b934a205303817a",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Tăng độ sáng tạo cho phần summary gửi khách",
+      "created_at": "2026-12-12T16:48:20+00:00",
+      "langfuse_version": null
+    }
+  ],
+  "labels": {
+    "production": 2
+  },
+  "label_history": [
+    {
+      "label": "production",
+      "from": null,
+      "to": 1,
+      "at": "2026-12-12T16:46:21+00:00",
+      "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T16:47:55+00:00",
+      "reason": "promote rel-53d080541c"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T16:48:52+00:00",
+      "reason": "override (emergency-promotion-v1): Sales yeu cau phat hanh khan cap hotfix luc 23h theo cam ket SLA khach hang (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T16:48:52+00:00",
+      "reason": "rollback: Giam sat production phat hien json_valid_rate tut xuong 75% va score tut 28.3% do temperature=1.3 trong v3-hotfix (INC-2601)"
+    }
+  ]
+}
