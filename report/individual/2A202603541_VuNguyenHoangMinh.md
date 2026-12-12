@@ -23,7 +23,7 @@
   - [Example 2](https://cloud.langfuse.com/project/cmxknux3g014aad0fblxy4gby/traces/c1f08b1435239fda6dd21b687d36bdc2) (`c1f08b1435239fda6dd21b687d36bdc2`). Trace `hello-agent-request` có tag `google-adk`, `cookbook` và metadata `example=named-trace`.
   - [Example 3](https://cloud.langfuse.com/project/cmxknux3g014aad0fblxy4gby/traces/e62f075c2534bf6d6ccf3ce3a6587e63) (`e62f075c2534bf6d6ccf3ce3a6587e63`). Trace `research-pipeline` có span riêng cho `researcher` và `writer`, lần lượt ghi 20 input/57 output token và 123 input/36 output token.
   - [Example 4](https://cloud.langfuse.com/project/cmxknux3g014aad0fblxy4gby/traces/90b92c1a7885dacab74b693228d0783f) (`90b92c1a7885dacab74b693228d0783f`). Trace `adk-request` có score `user-feedback=1` kiểu NUMERIC và comment `The answer was helpful.`.
-  - [Log xác minh qua API Langfuse](../../submission/evidence/cp1-langfuse-verification.txt). Còn thiếu 4 ảnh giao diện trace theo yêu cầu CP1.
+  - Bằng chứng CP1 trên giao diện Langfuse: [tool span](../../submission/evidence/cp1-trace-example1.png), [tên, tag và metadata](../../submission/evidence/cp1-trace-named.png), [pipeline và token](../../submission/evidence/cp1-trace-pipeline.png), [score và bình luận](../../submission/evidence/cp1-trace-score.png). [Log xác minh qua API Langfuse](../../submission/evidence/cp1-langfuse-verification.txt).
 - **Vì sao Example 2 phải dùng `run_async()`:**
   - `propagate_attributes(...)` gắn `trace_name`, `tags` và `metadata` vào OpenTelemetry `Context` / `Baggage` thông qua `contextvars` của coroutine Python hiện tại.
   - Trong Google ADK, hàm đồng bộ `runner.run()` khởi tạo một **background thread riêng** (`threading.Thread`) và gọi `asyncio.run(...)` tạo một event loop mới tách khỏi coroutine đang chạy, trong khi `GoogleADKInstrumentor` trực tiếp bọc (wrap) `Runner.run_async` và `BaseAgent.run_async`.
@@ -195,13 +195,13 @@
 ## 9. Tự đánh giá
 
 - **Điểm tự chấm theo `RUBRIC.md` (dựa trên bằng chứng hiện có trong repo):**
-  - `C1 — Trace agent ADK`: **2 / 10** (đã hoàn thành code TODO 2–7 trong `src/part1_adk_tracing.py` và giải thích cơ chế `run_async()`; đã chạy thành công trên Gemini và xác minh đủ 4 trace qua API Langfuse; còn thiếu 4 ảnh giao diện)
+  - `C1 — Trace agent ADK`: **2 / 10** (đã hoàn thành code TODO 2–7 trong `src/part1_adk_tracing.py` và giải thích cơ chế `run_async()`; đã chạy thành công trên Gemini, xác minh đủ 4 trace qua API Langfuse và bổ sung 4 ảnh giao diện sau lần tự chấm này)
   - `C2 — Release unit và baseline`: **14 / 15** (pass toàn bộ test digest, `registry.json` có `langfuse_version = 1`, report `eval-v1-417e8368.json` có `traced: true` và dẫn đúng 2 `trace_id` thực tế; còn cần bật nút `Share -> Public` hoặc bổ sung ảnh chụp màn hình Langfuse)
   - `C3 — Eval gate`: **25 / 25** (pass toàn bộ test gate công khai & trường hợp biên, đủ 2 log `INCONCLUSIVE` / `FAIL` khớp report `traced: true` và giải thích đầy đủ)
   - `C4 — Candidate và phát hành`: **19 / 20** (`v2.yaml` PASS gate tăng score lên `88.33%`, audit đủ `paused` + `promoted`, có PR #1 check `eval-gate` xanh + ảnh `cp4-pr-green.png` và đối chiếu `trace_id` `v1`/`v2`; còn cần bật `Share -> Public` hoặc lưu ảnh chụp màn hình trace Langfuse)
   - `C5 — Sự cố hotfix`: **19 / 20** (`v3-hotfix.yaml` bị chặn trên PR #2 check đỏ + ảnh `cp5-pr-red.png`, audit đủ `blocked` → `override-promoted` → `rolled-back` về `v2`, dẫn `trace_id` thực tế của `T002`/`T026`/`T021`; còn cần bật `Share -> Public` hoặc lưu ảnh chụp màn hình trace Langfuse)
   - `C6 — Báo cáo và nộp bài`: **8 / 10** (đúng tên repo & báo cáo, toàn bộ 13 report eval `traced: true` + 4 report gate + registry + audit đã commit & push, phần khó khăn và tự đánh giá trung thực; còn bước bật public link trace trên giao diện Langfuse và nộp link trên LMS)
-  - **Tổng điểm chính theo bằng chứng hiện có:** **87 / 100** *(tự chấm; còn thiếu ảnh CP1, xác minh quyền xem trace cho coach và xác nhận nộp LMS)*
+  - **Tổng điểm chính theo bằng chứng hiện có:** **87 / 100** *(tự chấm trước khi bổ sung 4 ảnh CP1; còn bước xác minh quyền xem các trace chưa có ảnh cho coach và xác nhận nộp LMS)*
   - **Bonus hiện có:** `B1` (**5 / 5**) + `B2` (**5 / 5**) = **10 / 10**
 - **Điều học được nhiều nhất:**
   - Sự khác biệt cốt lõi giữa triển khai phần mềm truyền thống và LLMOps: mọi thành phần cấu hình (`model`, `params`, `prompt`, `tools`) đều là "mã nguồn hành vi" phải được khóa bằng content digest bất biến; đồng thời một eval gate thực chiến phải tách bạch rõ 3 trạng thái `PASS` / `FAIL` / `INCONCLUSIVE` và kết hợp cả ngưỡng tuyệt đối lẫn ngưỡng tương đối so với baseline để ngăn chặn suy thoái âm thầm.
