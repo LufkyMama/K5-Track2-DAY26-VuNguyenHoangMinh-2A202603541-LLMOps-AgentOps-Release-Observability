@@ -1,7 +1,7 @@
 {
-  "run_id": "eval-main-2958a371",
+  "run_id": "eval-main-817152f7",
   "run_label": "eval-main",
-  "created_at": "2026-12-12T16:46:59+00:00",
+  "created_at": "2026-12-12T17:07:58+00:00",
   "student_id": "2A202603541",
   "bundle": {
     "name": "logix-ops-triage",
@@ -15,7 +15,7 @@
     "n": 10,
     "judge_timeout": 0.0
   },
-  "traced": false,
+  "traced": true,
   "metrics": {
     "n": 10,
     "scored": 10,
@@ -44,7 +44,7 @@
       "latency_ms": 1009.0,
       "cost_usd": 6.45e-05,
       "output": "{\"category\": \"giao_tre\", \"priority\": \"P2\", \"escalate\": true, \"summary\": \"[giao_tre/P2] Tôi chờ đơn LX730226 (bình hoa thủy tinh) đã quá hạn 2 ngày, tra cứu t\"}",
-      "trace_id": null
+      "trace_id": "359508e94d25555bd75ee20b71198cf3"
     },
     {
       "ticket_id": "T002",
@@ -60,7 +60,7 @@
       "latency_ms": 1007.6,
       "cost_usd": 6.45e-05,
       "output": "{\"category\": \"sai_dia_chi\", \"priority\": \"P3\", \"escalate\": false, \"summary\": \"[sai_dia_chi/P3] Đơn LX887507 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở \"}",
-      "trace_id": null
+      "trace_id": "1b40d89a59c95be8b81bc17a33f9d4a5"
     },
     {
       "ticket_id": "T008",
@@ -76,7 +76,7 @@
       "latency_ms": 979.2,
       "cost_usd": 6.45e-05,
       "output": "{\"category\": \"sai_dia_chi\", \"priority\": \"P2\", \"escalate\": true, \"summary\": \"[sai_dia_chi/P2] Shipper giao đơn LX944285 tới nhầm địa chỉ ở Hải Phòng, người nhận khô\"}",
-      "trace_id": null
+      "trace_id": "c8db86c81f04e269980544913748b800"
     },
     {
       "ticket_id": "T017",
@@ -92,7 +92,7 @@
       "latency_ms": 856.5,
       "cost_usd": 6.659999999999999e-05,
       "output": "{\"category\": \"hang_hong\", \"priority\": \"P1\", \"escalate\": true, \"summary\": \"[hang_hong/P1] Nhận nồi chiên không dầu sáng nay thì hộp bị móp, sản phẩm vỡ. Giá trị\"}",
-      "trace_id": null
+      "trace_id": "ca6a3a39e000451a0d3a994057924934"
     },
     {
       "ticket_id": "T018",
@@ -108,7 +108,7 @@
       "latency_ms": 1018.7,
       "cost_usd": 6.735e-05,
       "output": "{\"category\": \"sai_dia_chi\", \"priority\": \"P1\", \"escalate\": true, \"summary\": \"[sai_dia_chi/P1] Mã đơn LX766274: hệ thống báo giao trước ngày hôm kia nhưng tới nay vẫ\"}",
-      "trace_id": null
+      "trace_id": "7a457317d8def5af687b0b85b72dd9d5"
     },
     {
       "ticket_id": "T020",
@@ -124,7 +124,7 @@
       "latency_ms": 985.8,
       "cost_usd": 6.405e-05,
       "output": "{\"category\": \"giao_tre\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[giao_tre/P2] Đơn LX801030 của tôi đặt giao tới Đà Nẵng đã trễ 5 ngày so với hẹn mà \"}",
-      "trace_id": null
+      "trace_id": "558293fee2eac485ba334f26e14af98c"
     },
     {
       "ticket_id": "T021",
@@ -140,7 +140,7 @@
       "latency_ms": 809.1,
       "cost_usd": 6.434999999999999e-05,
       "output": "{\"category\": \"hang_hong\", \"priority\": \"P3\", \"escalate\": true, \"summary\": \"[hang_hong/P3] Nhận tủ lạnh mini sáng nay thì hộp bị móp, sản phẩm vỡ. Giá trị đơn kh\"}",
-      "trace_id": null
+      "trace_id": "93450f65ac4197cafce7f81a6a3ea11d"
     },
     {
       "ticket_id": "T024",
@@ -156,7 +156,7 @@
       "latency_ms": 851.4,
       "cost_usd": 6.315e-05,
       "output": "{\"category\": \"hoan_tien\", \"priority\": \"P2\", \"escalate\": true, \"summary\": \"[hoan_tien/P2] Đơn LX589247 trả hàng thành công rồi mà tiền 250.000 đồng vẫn chưa về \"}",
-      "trace_id": null
+      "trace_id": "38ab794a9e4eaa956d54d4ae78958bc1"
     },
     {
       "ticket_id": "T026",
@@ -172,7 +172,7 @@
       "latency_ms": 811.2,
       "cost_usd": 6.345e-05,
       "output": "{\"category\": \"hoan_tien\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[hoan_tien/P2] Tôi đã hủy đơn LX281785 từ tuần trước nhưng chưa được hoàn 250.000 đồn\"}",
-      "trace_id": null
+      "trace_id": "ca038a80fbfa7b332b2b4eb0947ee193"
     },
     {
       "ticket_id": "T028",
@@ -188,7 +188,7 @@
       "latency_ms": 987.8,
       "cost_usd": 6.434999999999999e-05,
       "output": "{\"category\": \"sai_dia_chi\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[sai_dia_chi/P2] Shipper giao đơn LX244411 tới nhầm địa chỉ ở Đà Nẵng, người nhận không\"}",
-      "trace_id": null
+      "trace_id": "a03190466ff1126288373425bb280531"
     }
   ]
 }
